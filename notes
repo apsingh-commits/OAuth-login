@@ -1,0 +1,52 @@
+// understanding topics-
+
+// stores the folder name where uploaded files will be saved
+// UPLOAD = "uploads"
+// creates a folder named uploads
+// exist_ok = true - if folder already exist dont give error
+// os.makedirs(UPLOAD , exist_ok = True)
+
+// os- build in python module used to create folders ,manage file pattern
+// file:UploadFile = File(...) --
+// file - variable name
+// UploadFile-data type
+
+// =File(...) -- this value is required and comes from file upload
+
+// open() -- open or create file
+// "wb" -- w = write , b = binary(importat for img,pdfs)
+
+// why with -- automatically closes file and prevents memory leak
+
+
+// why UploadFile and not normal file?
+// uses less memory , faster , build for asyc frameworks
+
+// why "wb" not w
+// works for all file types , avoid data corruption
+
+
+// why async function
+// fastapi uses async event loop , better performance
+
+
+
+// @app.post("/upload/")
+// async def upload_file(file:UploadFile = File(...)):
+//     file_path = f"{UPLOAD}/{file.filename}"
+
+//     with open(file_path,"wb") as f:
+//         f.write(await file.read())
+
+//     file_data = {
+//         "filename": file.filename,
+//         "path":file_path
+//     }
+
+//     result = await collection.insert_one(file_data)   
+//     return {
+//         "filename": file.filename, 
+//         "id": str(result.inserted_id), 
+//         "message": "file uploaded sucessfully"
+//     }
+
