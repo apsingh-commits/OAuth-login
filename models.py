@@ -10,5 +10,3 @@ class User(BaseModel):
          max_length=8
     )
     status: int = 1
-   
-

@@ -1,8 +1,6 @@
 from fastapi import FastAPI ,HTTPException
 from models import User
-from database import collection
-import os
-# from utils import create_access_token
+from database import collection 
 
 app= FastAPI()
 
@@ -55,36 +53,3 @@ async def delete_user(user_id: int):
        return {"user deleted successfully"}
     except Exception as e:
        raise HTTPException(status_code=500,detail=str(e))
-
-
-
-
-# @app.post("/signup")
-# async def signup(user:User):
-#     existing_user = await collection.find_one({"email":user.email})
-#     if existing_user:
-#         return {"message":"user already existed"}
-    
-#     new_user = await collection.insert_one(user.model_dump())
-#     return str(new_user.inserted_id)
-
-
-
-# @app.post("/signin")
-# async def sign_in(user:User):
-#     user = await collection.find_one({
-#         "email":user.email,
-#        "password": user.password
-#     })
-    
-#     if not user:
-#         return {"message":"User not found"}
-    
-#     user["_id"] = str(user["_id"])
-
-#     token = create_access_token({
-#             "user_id":user["_id"],
-#             "email":user["email"]
-#         })
-#     return {"user":user,"access_token": token}
-

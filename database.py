@@ -1,15 +1,13 @@
 from motor.motor_asyncio import AsyncIOMotorClient
+from dotenv import load_dotenv
+import os
 
-#mongodb server address
-Mongo_url = "mongodb://localhost:27017"
+load_dotenv()
 
-#async mongodb client
-client = AsyncIOMotorClient (Mongo_url)
+MONGO_URL = os.getenv("MONGO_URL")
+DB_NAME = os.getenv("DB_NAME")
 
-#connect fastapi with mongodb
-database = client.user_db
+client = AsyncIOMotorClient (MONGO_URL)
+db = client[DB_NAME]
 
-#users - collection name
-collection = database.users
-
-# file_collection = database.files
+collection = db["users"]
